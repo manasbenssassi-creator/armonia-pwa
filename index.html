@@ -9,6 +9,14 @@
   <title>All we need is ARMONIA</title>
 </head>
 <body>
+  <div style="text-align:center; padding:40px; font-family:Arial;">
+    <h2>All we need is ARMONIA</h2>
+    <button id="installBtn" style="padding:14px 28px; background:#123b63; color:white; border:0; border-radius:8px; font-size:17px;">
+      Installer ARMONIA
+    </button>
+    <p id="message"></p>
+  </div>
+
   <script>
     const appUrl = "https://script.google.com/macros/s/AKfycbzSf7tK4Ac1NACbeeNbfiGKT_ZoDR38n6stas1nc9SCB4ds87THr7ZNbtdnzYscM6_n/exec";
 
@@ -18,14 +26,29 @@
 
     if (isInstalled) {
       window.location.replace(appUrl);
-    } else {
-      document.body.innerHTML = `
-        <div style="text-align:center; padding:40px; font-family:Arial;">
-          <h2>All we need is ARMONIA</h2>
-          <p>Pour installer l'application, utilisez le menu Chrome.</p>
-        </div>
-      `;
     }
+
+    let installPrompt = null;
+    const btn = document.getElementById("installBtn");
+    const message = document.getElementById("message");
+
+    window.addEventListener("beforeinstallprompt", (event) => {
+      event.preventDefault();
+      installPrompt = event;
+      btn.style.display = "inline-block";
+    });
+
+    btn.addEventListener("click", async () => {
+      if (!installPrompt) {
+        message.textContent =
+          "Ouvre le menu Chrome ⋮ puis choisis Installer l'application.";
+        return;
+      }
+
+      installPrompt.prompt();
+      await installPrompt.userChoice;
+      installPrompt = null;
+    });
   </script>
 </body>
 </html>
