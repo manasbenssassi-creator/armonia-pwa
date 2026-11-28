@@ -1,24 +1,24 @@
 
-{
-  "name": "ARMONIA",
-  "short_name": "ARMONIA",
-  "description": "Application de gestion ARMONIA",
-  "start_url": "./index.html",
-  "scope": "./",
-  "display": "standalone",
-  "orientation": "portrait",
-  "background_color": "#ffffff",
-  "theme_color": "#123b63",
-  "icons": [
-    {
-      "src": "./icon-192.png.jpg",
-      "sizes": "192x192",
-      "type": "image/jpeg"
-    },
-    {
-      "src": "./icon-512.png.jpg",
-      "sizes": "512x512",
-      "type": "image/jpeg"
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ARMONIA</title>
+  <meta name="theme-color" content="#123b63">
+  <link rel="manifest" href="./manifest.json">
+</head>
+<body style="font-family:Arial;text-align:center;padding:40px 15px">
+  <h1 style="color:#123b63">ARMONIA</h1>
+  <p>Application de gestion ARMONIA</p>
+  <a href="https://script.google.com/macros/s/AKfycbzSf7tK4Ac1NACbeeNbfiGKT_ZoDR38n6stas1nc9SCB4ds87THr7ZNbtdnzYscM6_n/exec"
+     style="display:inline-block;background:#123b63;color:white;padding:15px 25px;text-decoration:none;border-radius:8px">
+    Ouvrir ARMONIA
+  </a>
+  <script>
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("./service-worker.js");
     }
-  ]
-}
+  </script>
+</body>
+</html>
