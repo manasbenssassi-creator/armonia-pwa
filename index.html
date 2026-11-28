@@ -1,0 +1,65 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#123b63">
+  <meta name="description" content="Application de gestion ARMONIA">
+  <link rel="manifest" href="./manifest.json">
+  <title>ARMONIA</title>
+
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #123b63;
+      color: white;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    main { padding: 25px; }
+
+    h1 { font-size: 34px; }
+
+    p { line-height: 1.6; }
+
+    a {
+      display: inline-block;
+      padding: 15px 25px;
+      margin-top: 15px;
+      border-radius: 9px;
+      background: white;
+      color: #123b63;
+      text-decoration: none;
+      font-weight: bold;
+    }
+  </style>
+</head>
+
+<body>
+  <main>
+    <h1>ARMONIA</h1>
+    <p>Votre application de gestion</p>
+    <p>Préparation de votre espace...</p>
+
+    <a id="openApp" href="https://script.google.com/">
+      Ouvrir ARMONIA
+    </a>
+  </main>
+
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./service-worker.js");
+      });
+    }
+  </script>
+</body>
+</html>
