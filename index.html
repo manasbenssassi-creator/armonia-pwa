@@ -13,7 +13,23 @@
     const appUrl =
       "https://script.google.com/macros/s/AKfycbzSf7tK4Ac1NACbeeNbfiGKT_ZoDR38n6stas1nc9SCB4ds87THr7ZNbtdnzYscM6_n/exec";
 
-    window.location.replace(appUrl);
+    const installed =
+      window.matchMedia("(display-mode: standalone)").matches ||
+      window.navigator.standalone === true;
+
+    if (installed) {
+      window.location.replace(appUrl);
+    } else {
+      document.body.innerHTML = `
+        <div style="font-family:Arial;text-align:center;padding:40px 15px;color:#123b63">
+          <p style="font-size:22px;font-weight:bold">All we need is ARMONIA</p>
+        </div>
+      `;
+    }
+
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("./service-worker.js");
+    }
   </script>
 </body>
 </html>
