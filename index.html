@@ -21,59 +21,62 @@
       font-family: Arial, sans-serif;
       text-align: center;
     }
-    main { padding: 25px; }
     button {
-      display: none;
-      padding: 16px 30px;
-      margin-top: 20px;
-      border: none;
+      padding: 16px 28px;
+      border: 0;
       border-radius: 10px;
       background: white;
       color: #123b63;
       font-size: 18px;
       font-weight: bold;
     }
-    #status { margin-top: 18px; }
   </style>
 </head>
-
 <body>
-  <main>
+  <main id="content">
     <h1>ARMONIA</h1>
     <p>All we need is ARMONIA</p>
-    <button id="installBtn">Installer ARMONIA</button>
-    <p id="status">Préparation de l'installation...</p>
+    <button id="installBtn" hidden>Installer ARMONIA</button>
+    <p id="status">Application prête</p>
   </main>
 
   <script>
-    let installPrompt = null;
-    const installBtn = document.getElementById("installBtn");
-    const status = document.getElementById("status");
+    const appUrl = "https://script.google.com/macros/s/AKfycbzSf7tK4Ac1NACbeeNbfiGKT_ZoDR38n6stas1nc9SCB4ds87THr7ZNbtdnzYscM6_n/exec";
 
-    window.addEventListener("beforeinstallprompt", (event) => {
-      event.preventDefault();
-      installPrompt = event;
-      installBtn.style.display = "inline-block";
-      status.textContent = "Votre application est prête à être installée.";
-    });
-
-    installBtn.addEventListener("click", async () => {
-      if (!installPrompt) return;
-
-      installPrompt.prompt();
-      await installPrompt.userChoice;
-
-      installPrompt = null;
-      installBtn.style.display = "none";
-    });
-
-    window.addEventListener("appinstalled", () => {
-      status.textContent = "ARMONIA est installée.";
-      installBtn.style.display = "none";
-    });
+    const isInstalled =
+      window.matchMedia("(display-mode: standalone)").matches ||
+      window.navigator.standalone === true;
 
     if ("serviceWorker" in navigator) {
       navigator.serviceWorker.register("./service-worker.js");
+    }
+
+    if (isInstalled) {
+      window.location.replace(appUrl);
+    } else {
+      let installPrompt = null;
+      const installBtn = document.getElementById("installBtn");
+      const status = document.getElementById("status");
+
+      window.addEventListener("beforeinstallprompt", (event) => {
+        event.preventDefault();
+        installPrompt = event;
+        installBtn.hidden = false;
+        status.textContent = "Votre application est prête à être installée.";
+      });
+
+      installBtn.addEventListener("click", async () => {
+        if (!installPrompt) return;
+        installPrompt.prompt();
+        await installPrompt.userChoice;
+        installPrompt = null;
+        installBtn.hidden = true;
+      });
+
+      window.addEventListener("appinstalled", () => {
+        status.textContent = "ARMONIA est installée.";
+        installBtn.hidden = true;
+      });
     }
   </script>
 </body>
