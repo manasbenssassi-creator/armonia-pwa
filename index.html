@@ -1,49 +1,24 @@
 
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#123b63">
-  <link rel="manifest" href="./manifest.json">
-  <title>ARMONIA</title>
-  <style>
-    body {
-      margin: 0;
-      background: #123b63;
-      font-family: Arial, sans-serif;
-      color: white;
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
+{
+  "name": "ARMONIA",
+  "short_name": "ARMONIA",
+  "description": "Application de gestion ARMONIA",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#ffffff",
+  "theme_color": "#123b63",
+  "icons": [
+    {
+      "src": "./icon-192.png.jpg",
+      "sizes": "192x192",
+      "type": "image/jpeg"
+    },
+    {
+      "src": "./icon-512.png.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg"
     }
-    main { padding: 25px; }
-    a {
-      display: inline-block;
-      background: white;
-      color: #123b63;
-      padding: 16px 25px;
-      border-radius: 9px;
-      text-decoration: none;
-      font-weight: bold;
-    }
-  </style>
-</head>
-<body>
-  <main>
-    <h1>ARMONIA</h1>
-    <p>Application de gestion</p>
-    <a href="https://script.google.com/macros/s/AKfycbzSf7tK4Ac1NACbeeNbfiGKT_ZoDR38n6stas1nc9SCB4ds87THr7ZNbtdnzYscM6_n/exec">
-      Ouvrir ARMONIA
-    </a>
-  </main>
-
-  <script>
-    if ("serviceWorker" in navigator) {
-      navigator.serviceWorker.register("./service-worker.js");
-    }
-  </script>
-</body>
-</html>
+  ]
+}
