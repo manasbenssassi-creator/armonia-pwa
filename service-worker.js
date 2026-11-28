@@ -1,20 +1,8 @@
 
-const CACHE_NAME = "armonia-pwa-v2";
-
-const FILES = [
-  "./",
-  "./index.html",
-  "./manifest.json",
-  "./icon-192.png.jpg",
-  "./icon-512.png.jpg"
-];
+const CACHE_NAME = "armonia-pwa-v3";
 
 self.addEventListener("install", event => {
-  event.waitUntil(
-    caches.open(CACHE_NAME)
-      .then(cache => cache.addAll(FILES))
-      .then(() => self.skipWaiting())
-  );
+  event.waitUntil(self.skipWaiting());
 });
 
 self.addEventListener("activate", event => {
@@ -22,40 +10,9 @@ self.addEventListener("activate", event => {
     caches.keys()
       .then(keys => Promise.all(
         keys
-          .filter(key => key !== CACHE_NAME)
+          .filter(key => key.startsWith("armonia-pwa-"))
           .map(key => caches.delete(key))
       ))
       .then(() => self.clients.claim())
-  );
-});
-
-self.addEventListener("fetch", event => {
-  const request = event.request;
-
-  if (request.method !== "GET") return;
-
-  const url = new URL(request.url);
-
-  if (url.origin !== self.location.origin) return;
-
-  if (url.pathname.endsWith("/manifest.json")) {
-    event.respondWith(
-      fetch(request)
-        .then(response => {
-          if (response.ok) {
-            const copy = response.clone();
-            caches.open(CACHE_NAME).then(cache => cache.put(request, copy));
-          }
-          return response;
-        })
-        .catch(() => caches.match(request))
-    );
-    return;
-  }
-
-  event.respondWith(
-    caches.match(request).then(cached => {
-      return cached || fetch(request);
-    })
   );
 });
