@@ -5,8 +5,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#123b63">
+  <meta name="description" content="Application de gestion ARMONIA">
   <title>ARMONIA</title>
   <link rel="manifest" href="./manifest.json">
+
   <style>
     body {
       margin: 0;
@@ -14,35 +16,60 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      font-family: Arial, sans-serif;
       background: #123b63;
       color: white;
+      font-family: Arial, sans-serif;
       text-align: center;
     }
+    main { padding: 25px; }
     button {
-      padding: 16px 28px;
-      border: 0;
+      display: none;
+      padding: 16px 30px;
+      margin-top: 20px;
+      border: none;
       border-radius: 10px;
       background: white;
       color: #123b63;
       font-size: 18px;
       font-weight: bold;
     }
+    #status { margin-top: 18px; }
   </style>
 </head>
+
 <body>
   <main>
     <h1>ARMONIA</h1>
     <p>All we need is ARMONIA</p>
-    <button id="openApp">Ouvrir ARMONIA</button>
+    <button id="installBtn">Installer ARMONIA</button>
+    <p id="status">Préparation de l'installation...</p>
   </main>
 
   <script>
-    const appUrl =
-      "https://script.google.com/macros/s/AKfycbzSf7tK4Ac1NACbeeNbfiGKT_ZoDR38n6stas1nc9SCB4ds87THr7ZNbtdnzYscM6_n/exec";
+    let installPrompt = null;
+    const installBtn = document.getElementById("installBtn");
+    const status = document.getElementById("status");
 
-    document.getElementById("openApp").addEventListener("click", () => {
-      window.location.href = appUrl;
+    window.addEventListener("beforeinstallprompt", (event) => {
+      event.preventDefault();
+      installPrompt = event;
+      installBtn.style.display = "inline-block";
+      status.textContent = "Votre application est prête à être installée.";
+    });
+
+    installBtn.addEventListener("click", async () => {
+      if (!installPrompt) return;
+
+      installPrompt.prompt();
+      await installPrompt.userChoice;
+
+      installPrompt = null;
+      installBtn.style.display = "none";
+    });
+
+    window.addEventListener("appinstalled", () => {
+      status.textContent = "ARMONIA est installée.";
+      installBtn.style.display = "none";
     });
 
     if ("serviceWorker" in navigator) {
