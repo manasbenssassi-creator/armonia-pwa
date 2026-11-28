@@ -6,10 +6,98 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#123b63">
   <meta name="description" content="All we need is ARMONIA">
-  <link rel="manifest" href="./manifest.json">
   <title>All we need is ARMONIA</title>
+  <link rel="manifest" href="./manifest.json">
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: linear-gradient(145deg, #123b63, #1d5685);
+      color: white;
+      font-family: Arial, sans-serif;
+      text-align: center;
+    }
+
+    main {
+      width: 100%;
+      max-width: 420px;
+      padding: 38px 25px;
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 20px;
+      background: rgba(255,255,255,0.08);
+      box-shadow: 0 12px 35px rgba(0,0,0,0.18);
+    }
+
+    .logo {
+      width: 90px;
+      height: 90px;
+      object-fit: contain;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      font-size: 27px;
+      margin: 0 0 12px;
+    }
+
+    .subtitle {
+      font-size: 15px;
+      line-height: 1.6;
+      color: #e0eaf3;
+    }
+
+    button {
+      display: none;
+      width: 100%;
+      padding: 16px;
+      margin-top: 28px;
+      border: none;
+      border-radius: 10px;
+      background: white;
+      color: #123b63;
+      font-size: 18px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    button:active {
+      transform: scale(0.98);
+    }
+
+    #status {
+      margin-top: 22px;
+      font-size: 14px;
+      line-height: 1.6;
+      color: #e0eaf3;
+    }
+  </style>
 </head>
+
 <body>
+  <main>
+    <img class="logo" src="./icon-192.png" alt="ARMONIA">
+
+    <h1>All we need is ARMONIA</h1>
+
+    <p class="subtitle">
+      Bienvenue dans votre application.<br>
+      Installez ARMONIA pour y accéder facilement.
+    </p>
+
+    <button id="installBtn">Installer</button>
+
+    <p id="status">Préparation de l'installation...</p>
+  </main>
+
   <script>
     const appUrl =
       "https://script.google.com/macros/s/AKfycbzSf7tK4Ac1NACbeeNbfiGKT_ZoDR38n6stas1nc9SCB4ds87THr7ZNbtdnzYscM6_n/exec";
@@ -21,30 +109,42 @@
     if (isInstalled) {
       window.location.replace(appUrl);
     } else {
-      document.body.innerHTML = `
-        <div style="text-align:center; padding:40px; font-family:Arial;">
-          <h2>All we need is ARMONIA</h2>
-          <button id="installBtn">Installer</button>
-        </div>
-      `;
+      const installBtn = document.getElementById("installBtn");
+      const status = document.getElementById("status");
 
       let installPrompt = null;
-      const btn = document.getElementById("installBtn");
 
-      btn.style.display = "none";
-
-      window.addEventListener("beforeinstallprompt", event => {
+      window.addEventListener("beforeinstallprompt", (event) => {
         event.preventDefault();
         installPrompt = event;
-        btn.style.display = "inline-block";
+
+        installBtn.style.display = "block";
+        status.textContent = "Votre application est prête à être installée.";
       });
 
-      btn.addEventListener("click", async () => {
+      installBtn.addEventListener("click", async () => {
         if (!installPrompt) return;
-        installPrompt.prompt();
-        await installPrompt.userChoice;
+
+        await installPrompt.prompt();
+        const result = await installPrompt.userChoice;
+
+        if (result.outcome === "dismissed") {
+          status.textContent = "Installation non terminée. Vous pourrez réessayer plus tard.";
+        }
+
         installPrompt = null;
+        installBtn.style.display = "none";
       });
+
+      window.addEventListener("appinstalled", () => {
+        status.textContent = "Application installée avec succès !";
+        installBtn.style.display = "none";
+      });
+    }
+
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("./service-worker.js")
+        .catch(error => console.error("Service Worker :", error));
     }
   </script>
 </body>
