@@ -3,22 +3,29 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>ARMONIA</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#123b63">
+  <title>ARMONIA</title>
   <link rel="manifest" href="./manifest.json">
-</head>
-<body style="font-family:Arial;text-align:center;padding:40px 15px">
-  <h1 style="color:#123b63">ARMONIA</h1>
-  <p>Application de gestion ARMONIA</p>
-  <a href="https://script.google.com/macros/s/AKfycbzSf7tK4Ac1NACbeeNbfiGKT_ZoDR38n6stas1nc9SCB4ds87THr7ZNbtdnzYscM6_n/exec"
-     style="display:inline-block;background:#123b63;color:white;padding:15px 25px;text-decoration:none;border-radius:8px">
-    Ouvrir ARMONIA
-  </a>
-  <script>
-    if ("serviceWorker" in navigator) {
-      navigator.serviceWorker.register("./service-worker.js");
+  <style>
+    html, body {
+      margin: 0;
+      width: 100%;
+      height: 100%;
+      background: #ffffff;
     }
-  </script>
+    iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <iframe
+    src="https://script.google.com/macros/s/AKfycbzSf7tK4Ac1NACbeeNbfiGKT_ZoDR38n6stas1nc9SCB4ds87THr7ZNbtdnzYscM6_n/exec"
+    allow="camera; microphone; geolocation">
+  </iframe>
 </body>
 </html>
