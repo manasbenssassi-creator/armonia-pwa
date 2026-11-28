@@ -1,8 +1,8 @@
 
 {
   "id": "/armonia-pwa/index.html",
-  "name": "ARMONIA",
-  "short_name": "ARMONIA",
+  "name": "All we need is ARMONIA",
+  "short_name": "All we need",,
   "description": "Application de gestion ARMONIA",
   "start_url": "./index.html",
   "scope": "./",
